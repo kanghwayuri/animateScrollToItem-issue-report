@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AnimateScrollToItemIssueReport" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:navigationBarColor">#111411</item>
+        <item name="android:statusBarColor">#111411</item>
+    </style>
+</resources>
