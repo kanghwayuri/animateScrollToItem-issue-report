@@ -5,10 +5,11 @@ bookkeeping after `LazyListState.animateScrollToItem(0)`.
 
 ## Environment
 
-- `androidx.compose.foundation:foundation:1.12.0-alpha01`
-- Compose BOM Alpha `2026.04.01`
+- `androidx.compose.foundation:foundation:1.12.0-beta02`
+- Compose BOM Alpha `2026.07.00`
 - Android Gradle Plugin `9.2.1`
 - Kotlin Compose plugin `2.3.21`
+- Compile SDK `37`
 
 ## Reproduce
 

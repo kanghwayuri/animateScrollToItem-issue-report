@@ -9,7 +9,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation
+    .layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val StartIndex = 20
@@ -144,9 +146,13 @@ private fun ReproScreen(mode: ReproMode) {
             withFrameNanos { }
             lazyListState.scrollToItem(StartIndex)
             withFrameNanos { }
+            delay(1000)
             lazyListState.animateScrollToItem(0)
+            delay(1000)
             if (mode.appliesWorkaround) {
+                delay(1000)
                 lazyListState.scrollToItem(0)
+                delay(1000)
             }
             words = words.filterNot { it == DeletedWord }
             isRunning = false
