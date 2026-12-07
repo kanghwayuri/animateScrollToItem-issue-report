@@ -3,7 +3,26 @@
 Minimal Android project that demonstrates stale `LazyLayoutItemAnimator`
 bookkeeping after `LazyListState.animateScrollToItem(0)`.
 
-## Environment
+## AndroidX fix
+
+[AndroidX issue #538926819](https://issuetracker.google.com/issues/538926819)
+was fixed in Compose Foundation **1.13.0-alpha02** and first shipped in a stable
+release with **1.13.0**.
+
+During an animated scroll, `measureLazyList()` could skip the entire
+`itemAnimator.onMeasured()` call, leaving the animator's item state stale.
+The fix passes each measurement to `onMeasured()` along with
+`shouldRunItemAnimation`. This keeps the animator state current while allowing
+it to skip appearance and placement animations for items entering from outside
+the viewport. [AndroidX fix commit](https://android.googlesource.com/platform/frameworks/support/+/54ead3dd6928dfe98b2d5e331fc22c12acde281b)
+
+| Milestone | Date |
+| --- | --- |
+| [Merged into AndroidX main](https://android.googlesource.com/superprojects/androidx/+/2fad349951dce6cd8e0a457c992d91fb8281dc5e) | August 5, 2026 |
+| [First alpha release · 1.13.0-alpha02](https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0-alpha02) | August 26, 2026 |
+| [First stable release · 1.13.0](https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.13.0) | November 18, 2026 |
+
+## Reproduction environment
 
 - `androidx.compose.foundation:foundation:1.12.0-beta02`
 - Compose BOM Alpha `2026.07.00`
@@ -45,7 +64,13 @@ start bound. They overlap the first items before moving down to their final
 positions. The workaround screen animates the deletion from the correct
 positions.
 
-## Source-level hypothesis
+## Reproduction video
+
+The original report recording shows list items briefly overlapping after an
+item is deleted following a scroll to the top.
+[Watch the recording (MP4)](docs/reproduction.mp4).
+
+## Original investigation
 
 The behavior started after AndroidX change
 [`5a4bea1`](https://android.googlesource.com/platform/frameworks/support/+/5a4bea1306e47a07fd954dad16b670160b8c1fc8%5E%21/),
@@ -62,8 +87,8 @@ The extra `scrollToItem(0)` forces a remeasure after item placement animation
 has been re-enabled. This synchronizes the animator snapshot without changing
 the visible scroll position.
 
-This explanation is a hypothesis inferred from the implementation and the
-workaround behavior, not a claim that the index math itself is incorrect.
+The investigation above describes the behavior observed in this reproduction
+project on Compose Foundation 1.12.0-beta02.
 
 ## Build
 
