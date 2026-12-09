@@ -64,6 +64,24 @@ start bound. They overlap the first items before moving down to their final
 positions. The workaround screen animates the deletion from the correct
 positions.
 
+## Emulator verification
+
+On December 9, 2026, I ran **Affected** → **Run scenario** on the same Android
+emulator with both builds. The **Affected** tab calls
+`animateScrollToItem(0)` without the extra `scrollToItem(0)` used in the
+**Workaround** tab. I checked the frames around the deletion of `c` in each
+recording.
+
+| Build | Compose Foundation | Observed behavior |
+| --- | --- | --- |
+| Before | `1.12.0-beta02` | Deleting `c` briefly brought items from the previous scroll position, including `u`, `v`, and `w`, back into view. |
+| After | `1.13.0` | `c` disappeared and `d` and the following items moved up. Items from the previous scroll position did not reappear. |
+
+The after build used the stable Compose BOM `2026.11.01`
+(`androidx.compose:compose-bom`) and compile SDK `37.1`, which the updated
+Compose dependencies require. The app used the same scenario code in both
+builds. I verified the Foundation version in each APK.
+
 ## Reproduction video
 
 The original report recording shows list items briefly overlapping after an
