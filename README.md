@@ -74,13 +74,21 @@ recording.
 
 | Build | Compose Foundation | Observed behavior |
 | --- | --- | --- |
-| [Before (MP4)](docs/538926819-before.mp4) | `1.12.0-beta02` | Deleting `c` briefly brought items from the previous scroll position, including `u`, `v`, and `w`, back into view. |
-| [After (MP4)](docs/538926819-after.mp4) | `1.13.0` | `c` disappeared and `d` and the following items moved up. Items from the previous scroll position did not reappear. |
+| Before | `1.12.0-beta02` | Deleting `c` briefly brought items from the previous scroll position, including `u`, `v`, and `w`, back into view. |
+| After | `1.13.0` | `c` disappeared and `d` and the following items moved up. Items from the previous scroll position did not reappear. |
 
 The after build used the stable Compose BOM `2026.11.01`
 (`androidx.compose:compose-bom`) and compile SDK `37.1`, which the updated
 Compose dependencies require. The app used the same scenario code in both
 builds. I verified the Foundation version in each APK.
+
+### Before · Foundation 1.12.0-beta02
+
+https://github.com/user-attachments/assets/6e7a40bb-997c-4ea8-8825-26177b951d18
+
+### After · Foundation 1.13.0
+
+https://github.com/user-attachments/assets/7a9efb10-772b-49d3-86ba-04aac36ec2d8
 
 ## Reproduction video
 
